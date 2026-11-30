@@ -226,7 +226,7 @@ def Log(A: Account) -> ChatLog:
     return A[10]
 
 # --------------------------------------------------------------------------------------------------------Tipe HasilOperasi
-# MakeHasil : boolean, string, ListAccount -> HasilOperasi
+# MakeHasil : boolean, string, ListAccount -> OperationResult
 # Realisasi
 def  MakeHasil(status:bool, pesan:str, data:ListAccount) -> OperationResult:
     """
