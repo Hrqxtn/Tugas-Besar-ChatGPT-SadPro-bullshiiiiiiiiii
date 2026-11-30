@@ -7,101 +7,94 @@
 
 # ===================================================================================== Definisi Tipe
 # type Chat       : <pesan:str, jawaban:str>
+type Chat = tuple[str, str]
 # type ChatLog    : list of Chat
+type ChatLog = tuple[list[Chat]]
 # type Account    : <uid:str, paket:str, kuota:int, PeriodeJam:int, JamBulan:int, StreakBulanGratis::int, KuponAktivasi:int, TotalKuponAktivasi:int, StreakSafePeriod:int, KuponReset:int, log:ChatLog>
-# type ListAkun   : list of Account
-# type OperationResult:<status:bool, pesan:str, data:ListAkun>
+type Account = tuple[str, str, int, int, int, int, int, int, int, int, ChatLog]
+# type ListAccount   : list of Account
+type ListAccount = tuple[list[Account]]
+# type OperationResult:<status:bool, pesan:str, data:ListAccount>
+type OperationResult = tuple[bool, str, ListAccount]
 
 # ======================================================================================= Primitif List dasar
-# Definisi dan spesifikasi
+# DEFINISI DAN SPESIFIKASI KONSTRUKTOR
 # Konso : Element, List -> List
-"""
-{Konso(e, L) menghasilkan sebuah list dari e dan L dengan e sebagai elemen pertama dari L.}
-"""
 # Realisasi :
 def Konso(E,L: list) -> list:
+    """
+    {Konso(e, L) menghasilkan sebuah list dari e dan L dengan e sebagai elemen pertama dari L.}
+    """
     return [E] + L
 
 # Konsi : Element, List -> List
-"""
-{Konsi(e, L) menghasilkan sebuah list dari e dan L dengan e sebagai elemen terakhir dari L.}
-"""
 # Realisasi:
 def Konsi(E,L: list) -> list:
+    """
+    {Konsi(e, L) menghasilkan sebuah list dari e dan L dengan e sebagai elemen terakhir dari L.}
+    """
     return L + [E]
 
-# Definisi dan Spesifikasi Selektor
-"""
-FirstElmt(L) : List tidak kosong -> Element {FirstElmt(L) mengembalikan element pertama dari L.}
-"""
+# DEFINISI DAN SPESIFIKASI SELEKTOR
 # Realisasi :
 def FirstElmt(L: list) -> list:
+    """
+    FirstElmt(L) : List tidak kosong -> Element {FirstElmt(L) mengembalikan element pertama dari L.}
+    """
     return L[0]
 
 # LastElmt(L) : List tidak kosong -> Element
-"""
-{LastElmt(L) mengembalikan element terakhir dari L.}
-"""
 # Realisasi:
 def LastElmt(L: list) -> list:
+    """
+    {LastElmt(L) mengembalikan element terakhir dari L.}
+    """
     return L[-1]
 
 # Head(L): List tidak kosong -> List
-"""
-{Head(L) mengembalikan list L tanpa elemen terakhir dari L; dapat menghasilkan list kosong.}
-"""
 # REALISASI:
 def Head(L:list)-> list :
+    """
+    {Head(L) mengembalikan list L tanpa elemen terakhir dari L; dapat menghasilkan list kosong.}
+    """
     return L[:-1]
 
 # Tail(L): List tidak kosong -> List
-"""
-{Tail(L) mengembalika list L tanpa elemen pertama dari L; dapat menghasilkan list kosong.}
-"""
 # REALISASI:
 def Tail(L:list) -> list :
+    """
+    {Tail(L) mengembalika list L tanpa elemen pertama dari L; dapat menghasilkan list kosong.}
+    """
     return L[1:]
 
+# DEFINISI DAN SPESIFIKASI PREDIKAT
 # isEmpty(L): List -> boolean
-"""
-{isEmpty(L) bernilai True jika List merupakan list kosong.}
-"""
 # REALISASI:
 def isEmpty(L : list)-> bool:
+    """
+    {isEmpty(L) bernilai True jika List merupakan list kosong.}
+    """
     return L == []
 
 # IsOneElmt(L): List -> boolean
-"""
-{IsOneElmt(L) bernilai True jika List hanya memiliki tepat satu elemen.}
-"""
 # REALISASI:
 def IsOneElmt(L: list) -> bool:
+    """
+    {IsOneElmt(L) bernilai True jika List hanya memiliki tepat satu elemen.}
+    """
     if isEmpty(L):
         return False
     else:
         return Tail(L)==[] and Head(L)==[]
 
-
-# NbElmt(L): List -> integer
-"""
-{NbElmt(L) menghasilkan banyaknya elemen dalam list L.}
-"""
-# REALISASI:
-def NbElmt(L: list)-> int:
-    if isEmpty(L):
-        return 0
-    else:
-        return 1 + NbElmt(Tail(L))
-
-# Definisi dan Spesifikasi fungsi yang mengoperasikan list
+# DEFINISI DAN SPESIFIKASI FUNGSI LAIN
 # NbElmt(L) : List -> Integer
-"""
-Elmt(L) menghasilkan banyaknya elemen dalam list.}
-"""
-# Realisasi 
-
+# REALISASI:
 def NbElmt(L: list) -> int:
-    if IsEmpty(L):
+    """
+    Elmt(L) menghasilkan banyaknya elemen dalam list.}
+    """
+    if isEmpty(L):
         return 0
     else:
         return 1 + NbElmt(Tail(L))
@@ -109,134 +102,134 @@ def NbElmt(L: list) -> int:
 #===================================================================================== Konstruktor, Selektor dan Tipe bentukan
 # ----------------------------------------------------------------------------------------------------- Tipe Chat
 # Definisi dan Spesifikasi
-# MakeChat : Chat,Chat -> string
-"""
-MakeChat(pesan, jawaban) membentuk satu entri ke ChatLog/Riwayat Chat
-"""
+# MakeChat : Chat, Chat -> string
 # Realisasi
-def MakeChat(pesan:str, jawaban:str)-> str;
-    return [pesan, jawaban]
+def MakeChat(pesan:str, jawaban:str) -> Chat:
+    """
+    MakeChat(pesan, jawaban) membentuk satu entri ke ChatLog/Riwayat Chat
+    """
+    return (pesan, jawaban)
 
 # PesanChat: Chat -> string
-"""
-PesanChat(C) mengembalikan string pesan pengguna ke Chat C
-"""
 # Realisasi
-def PesanChat(C):
+def PesanChat(C: Chat) -> str:
+    """
+    PesanChat(C) mengembalikan string pesan pengguna ke Chat C
+    """
     return C[0]
 
 # AsnwerChat : Chat -> string
-"""
-AnswerChat(C) mengembalikan string jawaban simulasi ke Chat C
-"""
 # Realisasi
-def AnswerChat(C):
+def AnswerChat(C: Chat) -> str:
+    """
+    AnswerChat(C) mengembalikan string jawaban simulasi ke Chat C
+    """    
     return C[1]
 
 #------------------------------------------------------------------------------------------------------- Tipe Account
 # Definisi dan Spesifikasi 
-"""
-MakeAccount : string, string, integer, integer, integer, integer, integer, integer, integer, integer, RiwayatChat -> Account
-    { MakeAkun(...) membentuk sebuah Akun baru dengan seluruh atribut lengkapnya.
-"""
-# Realisasi
-def MakeAccount(uid, paket, kuota, PeriodeJam, JamBulan, StreakBulanGratis, KuponAktivasi, TotalKuponAktivasi, StreakSafePeriod, KuponReset, Log)
-    return [uid, paket, kuota, PeriodeJam, JamBulan, StreakBulanGratis, KuponAktivasi, TotalKuponAktivasi, StreakSafePeriod, KuponReset, Log]
+
+def MakeAccount(uid, paket, kuota, PeriodeJam, JamBulan, StreakBulanGratis, KuponAktivasi, TotalKuponAktivasi, StreakSafePeriod, KuponReset, Log) -> Account:
+    """
+    MakeAccount : string, string, integer, integer, integer, integer, integer, integer, integer, integer, ChatLog -> Account
+        { MakeAkun(...) membentuk sebuah Akun baru dengan seluruh atribut lengkapnya.
+    """
+    return (uid, paket, kuota, PeriodeJam, JamBulan, StreakBulanGratis, KuponAktivasi, TotalKuponAktivasi, StreakSafePeriod, KuponReset, Log)
 
 # Definisi dan Spesifikasi Selektor Account :
 # uid: Account -> string
-"""
-Mengembalikan identitas unik account
-"""
 # Realisasi 
-def uid(A):
+def uid(A: Account) -> str:
+    """
+    Mengembalikan identitas unik account
+    """
     return A[0]
 
 # Paket : Account -> string
-"""
-Mengembalikan jenis paket ("gratis"/"Paid")
-"""
 # Realisasi
-def Paket(A):
+def Paket(A: Account) -> str:
+    """
+    Mengembalikan jenis paket ("gratis"/"Paid")
+    """ 
     return A[1]
 
-# kuota : Account -> int
-"""
-Mengembalikan sisa kuota yang dimiliki Account
-"""
+# Kuota : Account -> int
 # Realisasi
-def kuota(A):
+def kuota(A: Account) -> int:
+    """
+    Mengembalikan sisa kuota yang dimiliki Account
+    """
     return A[2]
 
 # JamPeriode : Account -> int
-"""
-Mengembalikan Jam berjalan pada periode 5 jam
-"""
 # Realisasi
-def JamPeriode(A):
+def JamPeriode(A: Account) -> int:
+    """
+    Mengembalikan Jam berjalan pada periode 5 jam
+    """
     return A[3]
 
 # JamBulan : Account -> int
-"""
-Mengembalikan jam berjalan pada periode 720 jam dalam sebulan
-"""
 # Realisasi 
-def JamBulan(A):
+def JamBulan(A: Account) -> int:
+    """
+    Mengembalikan jam berjalan pada periode 720 jam dalam sebulan
+    """
     return A[4]
 
 # StreakBulanGratis : Account -> int
-"""
-Mengembalikan banyaknya jumlah bulan dengan paket gratis berturut turut (streak)
-"""
 # Realisasi
-def StreakBulanGratis(A):
+def StreakBulanGratis(A: Account) -> int:
+    """
+    Mengembalikan banyaknya jumlah bulan dengan paket gratis berturut turut (streak)
+    """
     return A[5]
 
 # KuponAktivasi : Account -> int
-"""
-Mengembalikan kupon aktivasi yang tersimpan (0..1)
-"""
 # Realisasi 
-def KuponAcktivasi(A);
+def KuponAcktivasi(A: Account) -> int:
+    """
+    Mengembalikan kupon aktivasi yang tersimpan (0..1)
+    """
     return A[6]
 
 # TotalKuponAktivasi : Account -> int
-"""
-Mengembalikan banyaknya kupon aktivasi yang pernah didapat (0..5)
-"""
 # Realisasi 
-def TotalKuponAktivasi(A);
+def TotalKuponAktivasi(A: Account) -> int:
+    """
+    Mengembalikan banyaknya kupon aktivasi yang pernah didapat (0..5)
+    """
     return A[7]
 
 # StreakSafePeriod : Account -> int
-"""
-Mengembalikan berapa banyak jumlah periode 5 jam berturut berturut dan sisa kuota yang dimiliki, streak akan aman dan bertambah jika sisa kuota dalam periode 5 jam masih ada, dan streak akan hancur jika kuota dalam periode 5 jam habis ( tak bisa chat dengan AI lagi )
-"""
 # Realisasi
-def StreakSafePeriode(A):
+def StreakSafePeriode(A: Account) -> int:
+    """
+    Mengembalikan berapa banyak jumlah periode 5 jam berturut berturut dan sisa kuota yang dimiliki, streak akan aman dan bertambah jika sisa kuota dalam periode 5 jam masih ada, dan streak akan hancur jika kuota dalam periode 5 jam habis ( tak bisa chat dengan AI lagi )
+    """
     return A[8]
 
 # KuponReset : Account -> int
-"""
-Mengembalikan jumlah kupon reset yang dimiliki (0..5)
-"""
 # Realisasi
-def KuponReset(A):
+def KuponReset(A: Account) -> int:
+    """
+    Mengembalikan jumlah kupon reset yang dimiliki (0..5)
+    """
     return A[9]
 
 # Log : Account -> ChatLog
-"""
-Mengembalikan riwayat chat dari akun
-"""
 # Realisasi 
-def Log(A):
+def Log(A: Account) -> ChatLog:
+    """
+    Mengembalikan riwayat chat dari akun
+    """
     return A[10]
 
 # --------------------------------------------------------------------------------------------------------Tipe HasilOperasi
 # MakeHasil : boolean, string, ListAccount -> HasilOperasi
-"""
-MakeHasil(s, p, L) membentuk hasil operasi berisi status s, pesan p, dan ListAkun L.
-"""
 # Realisasi
-def  MakeHasil(status:bool, pesan:str, data:ListAccount) -> HasilOperasi:
-    return [status, pesan, data]
+def  MakeHasil(status:bool, pesan:str, data:ListAccount) -> OperationResult:
+    """
+    MakeHasil(s, p, L) membentuk hasil operasi berisi status s, pesan p, dan ListAkun L.
+    """
+    return (status, pesan, data)
