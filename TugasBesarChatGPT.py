@@ -13,7 +13,7 @@ type ChatLog = tuple[list[Chat]]
 # type Account    : <uid:str, paket:str, kuota:int, PeriodeJam:int, JamBulan:int, StreakBulanGratis::int, KuponAktivasi:int, TotalKuponAktivasi:int, StreakSafePeriod:int, KuponReset:int, log:ChatLog>
 type Account = tuple[str, str, int, int, int, int, int, int, int, int, ChatLog]
 # type ListAccount   : list of Account
-type ListAccount = tuple[Account]
+type ListAccount = tuple[list[Account]]
 # type OperationResult:<status:bool, pesan:str, data:ListAccount>
 type OperationResult = tuple[bool, str, ListAccount]
 
