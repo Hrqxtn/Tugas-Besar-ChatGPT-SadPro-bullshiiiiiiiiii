@@ -436,7 +436,7 @@ def PaidActivation(L, uidAccount, nominal, statusBayar):
     PaidActivation(L, uidAccount, nominal, statusBayar) mengaktifkan paket berbayar 1 bulan (kuota 100000) jika nominal = 500000 dan statusBayar = True. Ditolak jika akun tidak ditemukan, paket berbayar masih aktif, nominal tidak tepat, atau pembayaran gagal
     """
     if not IsRegistered(L, uidAccount):
-        return MakeHasil(False, "Ditolak karena Account tak ditemukan", L)
+        return MakeHasil(False, "Account tak terdaftar/tak ditemukan", L)
     elif IsPaid(FindAccount(L, uidAccount)):
         return MakeHasil(False, "Ditolak karena paket Paid masih aktif", L)
     elif nominal != 500000:
@@ -453,8 +453,66 @@ def PindahKeGratis(L, uidAccount):
     PindahKeGratis(L, uidAccount) mengganti paket akun menjadi GRATIS tanpa pengembalian uang. Memulihkan kuota penuh, membatalkan periode berjalan, dan memutus streak periode aman tanpa menghapus kupon tersimpan. Ditolak jika akun tidak ada atau sudah berada di paket GRATIS.
     """
     if not IsRegistered(L, uidAccount):
-        return MakeHasil(False, "Ditolak karena Account tak ditemukan", L)
+        return MakeHasil(False, "Account tak terdaftar/tak ditemukan", L)
     elif IsGratis(FindAccount(L, uidAccount)):
         return MakeHasil(False, "Ditolak, Akun sudah Gratis", L)
     else:
         return MakeHasil(True, "Paket berhasil diubah ke Gratis tanpa pengembalian uang", UpdateAccount(L, MakeAccount(uid(FindAccount(L, uidAccount)), "Gratis", 1000, 0, 0, 0, KuponAktivasi(FindAccount(L, uidAccount)), TotalKuponAktivasi(FindAccount(L, uidAccount)), 0, KuponReset(FindAccount(L, uidAccount)), Log(FindAccount(L, uidAccount)))))
+
+# SendChat : ListAccount, string, string -> OperationResult
+# Realisasi
+def SendChat(L, uidAccount, teks):
+    """
+    KirimChat(L, idAkun, teks) mengirim pesan sepanjang n karakter, menghasilkan jawaban sepanjang 4n karakter, mengurangi kuota sebesar 5n karakter, dan mencatatnya ke riwayat. Ditolak jika akun tidak ada, teks kosong, atau sisa kuota < 5n.
+    """ 
+    if not IsRegistered(L, uidAccount):
+        return MakeHasil(False, "Account tak terdaftar/tak ditemukan", L)
+    elif PanjangString(teks)==0:
+        return MakeHasil(False, "Chat tak boleh kosong", L)
+    elif kuota(FindAccount(L, uidAccount))<5*PanjangString(teks):
+        return MakeHasil(False, "Ditolak kaerna kuota tidak mencukupi", L)
+    else:
+        return MakeHasil(True, "Berhasiil, Chat Terkirim", UpdateAccount(uid(FindAccount(L, uidAccount)), Paket(FindAccount(L, uidAccount)), kuota(FindAccount(L, uidAccount))-5*PanjangString(teks), JamPeriode(FindAccount(L, uidAccount)), JamBulan(FindAccount(L, uidAccount)), StreakBulanGratis(FindAccount(L, uidAccount)), KuponAktivasi(FindAccount(L, uidAccount)), TotalKuponAktivasi(FindAccount(L, uidAccount)), StreakSafePeriod(FindAccount(L, uidAccount)), KuponReset(FindAccount(L, uidAccount)), Konsi(Log(FindAccount(L, uidAccount)), MakeChat(teks, BuatJawaban(teks)))))
+
+# CouponRedeem : ListAccount, string -> OperationResult
+# Realisasi
+def CouponRedeem(L,uidAccount):
+    """
+    RedeemKuponAktivasi(L, idAkun) menukar 1 kupon aktivasi untuk mengaktifkan paket BERBAYAR 1 bulan seharga Rp0. Ditolak jika akun tidak ditemukan, tidak sedang di paket GRATIS, atau tidak memiliki kupon aktivasi.
+    """
+    if not IsRegistered(L, uidAccount):
+        return MakeHasil(False, "Account tak terdaftar/tak ditemukan", L)
+    elif not IsGratis(FindAccount(L, uidAccount)):
+        return MakeHasil(False,"Coupon hanya bisa ditukar pada Account dengan paket Gratis", L)
+    elif KuponAktivasi(FindAccount(L, uidAccount))==0:
+        return MakeHasil(False, "Account tidak memiliki Kupon aktivasi", L)
+    else:
+        return MakeHasil(True, "Penukaran kupon aktivasi berhasil", UpdateAccount(L, MakeAccount(uid(FindAccount(L, uidAccount)), "Paid", 100000, 0, 0, 0, KuponAktivasi(FindAccount(L,uidAccount))-1, TotalKuponAktivasi(FindAccount(L, uidAccount)), 0, KuponReset(FindAccount(L, uidAccount)), Log(FindAccount(L, uidAccount)))))
+
+# ResetCoupenRedeem : listAccount, string -> OperationResult
+# Realisasi
+def ResetCoupenRedeem(L, uidAccount):
+    """
+    RedeemKuponReset(L, idAkun) menukar 1 kupon reset (berlaku di kedua paket) untuk mengembalikan kuota penuh, membatalkan periode berjalan, dan memutus streak periode aman. Ditolak jika akun tidak ada, kupon = 0, atau kuota penuh.
+    """
+    if not IsRegistered(L, uidAccount):
+        return MakeHasil(False,"Account tak terdaftar/tak ditemukan", L)
+    elif KuponReset(FindAccount(L, uidAccount))==0:
+        return MakeHasil(False, "Account tidak memiliki Coupn Reset", L)
+    elif IsKuotaPenuh(FindAccount(L, uidAccount)):
+        return MakeHasil(False, "Kuota masih penuh, reset tidak diperlukan", L)
+    else:
+        return MakeHasil(True, "Penukaran Kupon Berhasil", UpdateAccount(L, MakeAccount(uid(FindAccount(L, uidAccount)), Paket(FindAccount(L, uidAccount)), KuotaMaks(Paket(FindAccount(L, uidAccount))), 0, JamBulan(FindAccount(L, uidAccount)), StreakBulanGratis(FindAccount(L, uidAccount)), TotalKuponAktivasi(FindAccount(L, uidAccount)), 0, KuponReset(FindAccount(L, uidAccount))-1, Log(FindAccount(L, uidAccount)))))
+
+# FastForward : ListAccount, string, integer -> OperationResult
+# Realisasi
+def FastForward(L, uidAccount, Jam):
+    """
+    MajuWaktu(L, idAkun, jam) memajukan waktu simulasi akun sebesar 'jam' jam. Ditolak jika akun tidak ditemukan atau jam <= 0.
+    """
+    if not IsRegistered(L, uidAccount):
+        return MakeHasil(False,"Account tak ditemukan/tak terdaftar", L)
+    elif Jam<=0:
+        return MakeHasil(False, "Perpindahan jam harus lebih dari 0 jam", L)
+    else:
+        return MakeHasil(True, "Berhasil, Waktu simulasi Account telah dimajukan",  UpdateAccount(L, FastForward(FindAccount(L, uidAccount), Jam)))
