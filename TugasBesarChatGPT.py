@@ -186,6 +186,7 @@ def MakeAccount(uid: str, paket: str, kuota: int, PeriodeJam: int, JamBulan: int
 print("\nAplikasi MakeAccount")
 print(MakeAccount("user1", "Gratis", 1000, 2, 540, 2, 0, 0, 0, 3, [])) # ('user1', 'Gratis', 1000, 2, 540, 2, 0, 0, 0, 3, [])
 print(MakeAccount("user2", "Paid", 100000, 3, 220, 0, 1, 1, 0, 5, [])) # ('user2', 'Paid', 100000, 3, 220, 0, 1, 1, 0, 5, [])
+print(MakeAccount("user3", "Gratis", 999, 1, 100, 1, 0, 0, 0, 2, [])) # ('user3', 'Gratis', 999, 1, 100, 1, 0, 0, 0, 2, [])
 # uid: Account -> string
 # Realisasi 
 def uid(A: Account) -> str:
@@ -291,8 +292,8 @@ def StreakSafePeriod(A: Account) -> int:
     return A[8]
 print("\nAplikasi StreakSafePeriod")
 print(StreakSafePeriod(MakeAccount("user1", "Gratis", 1000, 2, 540, 2, 0, 0, 0, 3, []))) # 0
-print(StreakSafePeriod(MakeAccount("user2", "Paid", 100000, 3, 220, 0, 1, 1, 0, 5, []))) # 0
-print(StreakSafePeriod(MakeAccount("user3", "Gratis", 999, 1, 100, 1, 0, 0, 0, 2, []))) # 0
+print(StreakSafePeriod(MakeAccount("user2", "Paid", 100000, 3, 220, 0, 1, 1, 2, 5, []))) # 2
+print(StreakSafePeriod(MakeAccount("user3", "Gratis", 999, 1, 100, 1, 0, 0, 4, 2, []))) # 4
 
 # KuponReset : Account -> integer
 # Realisasi
@@ -314,8 +315,8 @@ def Log(A: Account) -> ChatLog:
     """
     return A[10]
 print("\nAplikasi Log")
-print(Log(MakeAccount("user1", "Gratis", 1000, 2, 540, 2, 0, 0, 0, 3, []))) # []
-print(Log(MakeAccount("user2", "Paid", 100000, 3, 220, 0, 1, 1, 0, 5, []))) # []
+print(Log(MakeAccount("user1", "Gratis", 1000, 2, 540, 2, 0, 0, 0, 3, ["Okee"]))) # ['Okee']
+print(Log(MakeAccount("user2", "Paid", 100000, 3, 220, 0, 1, 1, 0, 5, [MakeChat("Hai", "HHHHaaaaiiii")]))) # [('Hai', 'HHHHaaaaiiii')]
 print(Log(MakeAccount("user3", "Gratis", 999, 1, 100, 1, 0, 0, 0, 2, []))) # []
 
 # --------------------------------------------------------------------------------------------------------Tipe HasilOperasi
@@ -440,16 +441,32 @@ print(IsKuotaPenuh(MakeAccount("user1", "Gratis", 1000, 2, 540, 2, 0, 0, 0, 3, [
 print(IsKuotaPenuh(MakeAccount("user2", "Paid", 100000, 3, 220, 0, 1, 1, 0, 5, []))) # True
 print(IsKuotaPenuh(MakeAccount("user3", "Gratis", 999, 1, 100, 1, 0, 0, 0, 2, []))) # False
 
+# CariPanjang : string, integer, integer -> integer
+# Realisasi
+def CariPanjang(s: str, bawah: int, atas: int) -> int:
+    """
+    CariPanjang(s, bawah, atas) Cari panjang s. Syarat: 0 <= bawah <= panjang s dan bawah < atas
+    """
+    if s[atas - 1:atas] != "":
+        return CariPanjang(s, atas, atas * 2)
+    if atas - bawah == 1:
+        return bawah
+    tengah = (bawah + atas) // 2
+    if s[tengah - 1:tengah] == "":
+        return CariPanjang(s, bawah, tengah)
+    return CariPanjang(s, tengah, atas)
+print("\nAplikasi CariPanjang")
+print(CariPanjang("", 0, 1))       # 0
+print(CariPanjang("Halo", 0, 1))   # 4
+print(CariPanjang("abc", 2, 8))    # 3
+
 # PanjangString : string -> integer
 # Realisasi 
 def PanjangString(s: str)-> int:
     """
     PanjangString(s) menghitung jumlah karakter pada string s termasuk spasi dan tanda baca
-    """
-    if s=="":
-        return 0
-    else :
-        return 1 + PanjangString(s[1:])
+    """ 
+    return CariPanjang(s, 0, 1)
 print("\nAplikasi PanjangString")
 print(PanjangString("Halo")) # 4
 print(PanjangString("Apa kabar?")) # 10
@@ -461,13 +478,13 @@ def BuatJawaban(teks: str)-> str:
     """
     BuatJawaban(teks) menghasilkan string simulasi sepanjang 4n karakter, untuk setiap 1 karakter c menghasilkan 4 karakter ( hai -> hhhhaaaaiiii )
     """
-    if teks=="":
-        return ""
-    else:
-        return (teks[0]*4)+BuatJawaban(teks[1:])    
+    if teks[1:] == "":
+        return teks * 4
+    tengah = PanjangString(teks) // 2
+    return BuatJawaban(teks[:tengah]) + BuatJawaban(teks[tengah:]) 
 print("\nAplikasi BuatJawaban")
 print(BuatJawaban("hai")) # hhhhaaaaiiii
-print(BuatJawaban("apa kabar?")) # aaaapppppaaaa kkkkkaaabbbbaaaaarrrr????
+print(BuatJawaban("apa kabar?")) # aaaappppaaaa    kkkkaaaabbbbaaaarrrr????
 print(BuatJawaban("")) # ""
 
 # FindAccount : ListAccount, string -> Account
@@ -481,8 +498,9 @@ def FindAccount(L: ListAccount, uidAccount: str) -> Account:
     else :
         return FindAccount(Tail(L), uidAccount)
 print("\nAplikasi FindAccount")
-print(FindAccount([MakeAccount("user1", "Gratis", 1000, 2, 540, 2, 0, 0, 0, 3, []), MakeAccount("user2", "Paid", 100000, 3, 220, 0, 1, 1, 0, 5, [])], "user1")) # ('user1', 'Gratis', 1000, 2, 540, 2, 0, 0, 0, 3, [])
-print(FindAccount([MakeAccount("user1", "Gratis", 1000, 2, 540, 2, 0, 0, 0, 3, []), MakeAccount("user2", "Paid", 100000, 3, 220, 0, 1, 1, 0, 5, [])], "user2")) # ('user2', 'Paid', 100000, 3, 220, 0, 1, 1, 0, 5, [])
+print(FindAccount([MakeAccount("user1", "Gratis", 1000, 2, 540, 2, 0, 0, 0, 3, []), MakeAccount("user2", "Paid", 100000, 3, 220, 0, 1, 1, 0, 5, []), MakeAccount("user3", "Gratis", 999, 1, 100, 1, 0, 0, 0, 2, [])], "user1")) # ('user1', 'Gratis', 1000, 2, 540, 2, 0, 0, 0, 3, [])
+print(FindAccount([MakeAccount("user1", "Gratis", 1000, 2, 540, 2, 0, 0, 0, 3, []), MakeAccount("user2", "Paid", 100000, 3, 220, 0, 1, 1, 0, 5, []), MakeAccount("user3", "Gratis", 999, 1, 100, 1, 0, 0, 0, 2, [])], "user2")) # ('user2', 'Paid', 100000, 3, 220, 0, 1, 1, 0, 5, [])
+print(FindAccount([MakeAccount("user1", "Gratis", 1000, 2, 540, 2, 0, 0, 0, 3, []), MakeAccount("user2", "Paid", 100000, 3, 220, 0, 1, 1, 0, 5, []), MakeAccount("user3", "Gratis", 999, 1, 100, 1, 0, 0, 0, 2, [])], "user3")) # ('user3', 'Gratis', 999, 1, 100, 1, 0, 0, 0, 2, [])
 
 # UpdateAccount : ListAccount, Account -> ListAccount
 # Realisasi
@@ -538,7 +556,7 @@ def ProsesAkhirBulan(A: Account) -> Account:
 print("\nAplikasi ProsesAkhirBulan")
 print(ProsesAkhirBulan(MakeAccount("user1", "Gratis", 1000, 2, 540, 4, 0, 4, 4, 3, []))) # ('user1', 'Gratis', 1000, 0, 0, 0, 1, 5, 0, 3, [])
 print(ProsesAkhirBulan(MakeAccount("user2", "Paid", 100000, 3, 220, 0, 1, 1, 2, 5, []))) # ('user2', 'Gratis', 1000, 0, 0, 0, 1, 1, 0, 5, [])
-print(ProsesAkhirBulan(MakeAccount("user3", "Gratis", 999, 1, 100, 1, 0, 0, 0, 2, []))) # ('user3', 'Gratis', 999, 0, 0, 2, 0, 0, 0, 2, [])
+print(ProsesAkhirBulan(MakeAccount("user3", "Gratis", 999, 1, 100, 1, 0, 0, 0, 2, []))) # ('user3', 'Gratis', 1000, 0, 0, 2, 0, 0, 0, 2, [])
 
 # TambahJam : Account, integer >= 0 -> Account
 # Realisasi
@@ -561,16 +579,24 @@ def MajuWaktu(A: Account, Jam: int) -> Account:
     """
     if Jam == 0:
         return A
-    elif Jam<(5-JamPeriode(A)) and Jam<(720-JamBulan(A)):
+    if Jam > 720:
+        paruh = Jam // 2
+        return MajuWaktu(MajuWaktu(A, paruh), Jam - paruh)
+
+    sisaPeriode = 5 - JamPeriode(A)
+    sisaBulan = 720 - JamBulan(A)
+    if Jam < sisaPeriode and Jam < sisaBulan:
         return TambahJam(A, Jam)
-    elif (720-JamBulan(A))<=(5 - JamPeriode(A)):
-        return MajuWaktu(ProsesAkhirBulan(A), Jam-(720-JamBulan(A)))
-    else:
-        return MajuWaktu(ProsesAkhirPeriode(TambahJam(A, 5-JamPeriode(A))), Jam-(5-JamPeriode(A)))
+    if sisaBulan == sisaPeriode:
+        return MajuWaktu(ProsesAkhirBulan(ProsesAkhirPeriode(TambahJam(A, sisaPeriode))), Jam - sisaBulan)
+    
+    if sisaBulan < sisaPeriode:
+        return MajuWaktu(ProsesAkhirBulan(A), Jam - sisaBulan)
+    return MajuWaktu(ProsesAkhirPeriode(TambahJam(A, sisaPeriode)), Jam - sisaPeriode)
 print("\nAplikasi MajuWaktu")
-print(MajuWaktu(MakeAccount("user1", "Gratis", 1000, 2, 540, 2, 0, 0, 0, 3, []), 2)) # ('user1', 'Gratis', 1000, 4, 542, 2, 0, 0, 0, 3, [])
-print(MajuWaktu(MakeAccount("user2", "Paid", 100000, 3, 220, 0, 1, 1, 0, 5, []), 3)) # ('user2', 'Paid', 100000, 5, 223, 0, 1, 1, 0, 5, [])
-print(MajuWaktu(MakeAccount("user3", "Gratis", 999, 1, 100, 1, 0, 0, 0, 2, []), 10)) # ('user3', 'Gratis', 999, 1, 110, 1, 0, 0, 0, 2, [])
+print(MajuWaktu(MakeAccount("user1", "Gratis", 1000, 4, 719, 0, 0, 0, 4, 4, []), 1)) # ('user1', 'Gratis', 1000, 0, 0, 1, 0, 0, 0, 5, [])
+print(MajuWaktu(MakeAccount("user2", "Paid", 100000, 3, 220, 0, 1, 1, 0, 5, []), 3)) # ('user2', 'Paid', 100000, 1, 223, 0, 1, 1, 1, 5, [])
+print(MajuWaktu(MakeAccount("user3", "Gratis", 999, 1, 100, 1, 0, 0, 0, 2, []), 10)) # ('user3', 'Gratis', 1000, 1, 110, 1, 0, 0, 2, 2, [])
 
 # ========================================================================================================== Main Function ( Fungsi Utama )
 # Definisi dan Spesifikasi
@@ -588,7 +614,7 @@ def AccountRegist(L: ListAccount, uidAccount: str) -> OperationResult:
         return MakeHasil(True, "Anda Berhasil registrasi account untuk paket Gratis" , Konsi(MakeAccount(uidAccount, "Gratis", 1000, 0, 0, 0, 0, 0, 0, 0, []), L))
 print("\nAplikasi AccountRegist")
 print(AccountRegist([], "user1")) # (True, 'Anda Berhasil registrasi account untuk paket Gratis', [('user1', 'Gratis', 1000, 0, 0, 0, 0, 0, 0, 0, [])])
-print(AccountRegist([MakeAccount("user1", "Gratis", 1000, 0, 0, 0, 0, 0, 0, 0, [])], "user1")) # (False, 'Ditolak karena identitas Account sudah digunakan', [('user1', 'Gratis', 1000, 0, 0, 0, 0, 0, 0, 0, [])]
+print(AccountRegist([MakeAccount("user1", "Gratis", 1000, 0, 0, 0, 0, 0, 0, 0, [])], "user1")) # (False, 'Ditolak karena identitas Account sudah digunakan', [('user1', 'Gratis', 1000, 0, 0, 0, 0, 0, 0, 0, [])])
 print(AccountRegist([], "")) # (False, 'Ditolak karena identitas Account tidak boleh kosong', [])
 
 # PaidActivation : ListAccount, string, integer, boolean -> OperationResult
@@ -640,7 +666,7 @@ def SendChat(L: ListAccount, uidAccount: str, teks: str) -> OperationResult:
     elif PanjangString(teks)==0:
         return MakeHasil(False, "Chat tak boleh kosong", L)
     elif kuota(FindAccount(L, uidAccount))<5*PanjangString(teks):
-        return MakeHasil(False, "Ditolak kaerna kuota tidak mencukupi", L)
+        return MakeHasil(False, "Ditolak karena kuota tidak mencukupi", L)
     else:
         A = FindAccount(L, uidAccount)
         return MakeHasil(True, "Berhasil, Chat Terkirim", UpdateAccount(L, MakeAccount(
@@ -649,9 +675,9 @@ def SendChat(L: ListAccount, uidAccount: str, teks: str) -> OperationResult:
         StreakSafePeriod(A), KuponReset(A), Konsi(MakeChat(teks, BuatJawaban(teks)), Log(A)),
         )))
 print("\nAplikasi SendChat")
-print(SendChat([MakeAccount("user1", "Gratis", 1000, 0, 0, 0, 0, 0, 0, 0, [])], "user1", "Halo")) # (True, 'Berhasil, Chat Terkirim', [('user1', 'Gratis', 980, 0, 0, 0, 0, 0, 0, 0, [('Halo', 'hhhhhaaaallllloooo')])])
+print(SendChat([MakeAccount("user1", "Gratis", 1000, 0, 0, 0, 0, 0, 0, 0, [])], "user1", "Halo")) # (True, 'Berhasil, Chat Terkirim', [('user1', 'Gratis', 980, 0, 0, 0, 0, 0, 0, 0, [('Halo', 'HHHHaaaalllloooo')])])
 print(SendChat([MakeAccount("user1", "Gratis", 1000, 0, 0, 0, 0, 0, 0, 0, [])], "user1", "")) # (False, 'Chat tak boleh kosong', [('user1', 'Gratis', 1000, 0, 0, 0, 0, 0, 0, 0, [])])
-print(SendChat([MakeAccount("user1", "Gratis", 10, 0, 0, 0, 0, 0, 0, 0, [])], "user1", "Halo")) # (False, 'Ditolak kaerna kuota tidak mencukupi', [('user1', 'Gratis', 10, 0, 0, 0, 0, 0, 0, 0, [])])
+print(SendChat([MakeAccount("user1", "Gratis", 10, 0, 0, 0, 0, 0, 0, 0, [])], "user1", "Halo")) # (False, 'Ditolak karena kuota tidak mencukupi', [('user1', 'Gratis', 10, 0, 0, 0, 0, 0, 0, 0, [])])
 
 # CouponRedeem : ListAccount, string -> OperationResult
 # Realisasi
