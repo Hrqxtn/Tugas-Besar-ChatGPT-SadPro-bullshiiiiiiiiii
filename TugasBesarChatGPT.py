@@ -1,5 +1,5 @@
 # nama project : Tugas besar Daspro
-# Nama/NIM pembuat : kamil Suriahade, Rayyan andi, Joshua Arga, Alvaro
+# Nama/NIM pembuat : Kamil Suriahade(24060126130141), Rayyan Andi Muhammad (24060126140205), Joshua Arga(24060126140122), Muhammad Alvaro Rayne Widodo Putra(24060126140196)
 
 # ================================================ Simulasi layanan ChatGPT
 # Misalkan Simulasi penggunaan periode adalah 5 jam ( standar AI zaman sekarang periodenya 5jam )
@@ -83,7 +83,7 @@ print(Head([True])) # []
 # REALISASI:
 def Tail(L:list) -> list :
     """
-    {Tail(L) mengembalika list L tanpa elemen pertama dari L; dapat menghasilkan list kosong.}
+    {Tail(L) mengembalikan list L tanpa elemen pertama dari L; dapat menghasilkan list kosong.}
     """
     return L[1:]
 print("\nAplikasi Tail")
