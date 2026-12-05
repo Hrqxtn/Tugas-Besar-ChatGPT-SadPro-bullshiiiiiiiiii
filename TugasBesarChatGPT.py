@@ -580,7 +580,7 @@ def MajuWaktu(A: Account, Jam: int) -> Account:
     """
     if Jam == 0:
         return A
-    if Jam > 720:
+    elif Jam > 720:
         paruh = Jam // 2
         return MajuWaktu(MajuWaktu(A, paruh), Jam - paruh)
 
@@ -588,12 +588,13 @@ def MajuWaktu(A: Account, Jam: int) -> Account:
     sisaBulan = 720 - JamBulan(A)
     if Jam < sisaPeriode and Jam < sisaBulan:
         return TambahJam(A, Jam)
-    if sisaBulan == sisaPeriode:
+    elif sisaBulan == sisaPeriode:
         return MajuWaktu(ProsesAkhirBulan(ProsesAkhirPeriode(TambahJam(A, sisaPeriode))), Jam - sisaBulan)
     
-    if sisaBulan < sisaPeriode:
+    elif sisaBulan < sisaPeriode:
         return MajuWaktu(ProsesAkhirBulan(A), Jam - sisaBulan)
-    return MajuWaktu(ProsesAkhirPeriode(TambahJam(A, sisaPeriode)), Jam - sisaPeriode)
+    else:
+        return MajuWaktu(ProsesAkhirPeriode(TambahJam(A, sisaPeriode)), Jam - sisaPeriode)
 print("\nAplikasi MajuWaktu")
 print(MajuWaktu(MakeAccount("user1", "Gratis", 1000, 4, 719, 0, 0, 0, 4, 4, []), 1)) # ('user1', 'Gratis', 1000, 0, 0, 1, 0, 0, 0, 5, [])
 print(MajuWaktu(MakeAccount("user2", "Paid", 100000, 3, 220, 0, 1, 1, 0, 5, []), 3)) # ('user2', 'Paid', 100000, 1, 223, 0, 1, 1, 1, 5, [])
