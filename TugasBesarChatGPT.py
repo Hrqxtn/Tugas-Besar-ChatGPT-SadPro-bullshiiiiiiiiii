@@ -180,7 +180,7 @@ print(AnswerChat(MakeChat("Terima kasih", "Sama-sama"))) # 'Sama-sama'
 def MakeAccount(uid: str, paket: str, kuota: int, PeriodeJam: int, JamBulan: int, StreakBulanGratis: int, KuponAktivasi: int, TotalKuponAktivasi: int, StreakSafePeriod: int, KuponReset: int, Log: ChatLog) -> Account:
     """
     MakeAccount : string, string, integer, integer, integer, integer, integer, integer, integer, integer, ChatLog -> Account
-        { MakeAccount(...) membentuk sebuah Akun baru dengan seluruh atribut lengkapnya. }
+        {MakeAccount(...) membentuk sebuah Akun baru dengan seluruh atribut lengkapnya.}
     """
     return (uid, paket, kuota, PeriodeJam, JamBulan, StreakBulanGratis, KuponAktivasi, TotalKuponAktivasi, StreakSafePeriod, KuponReset, Log)
 print("\nAplikasi MakeAccount")
@@ -315,7 +315,7 @@ def Log(A: Account) -> ChatLog:
     """
     return A[10]
 print("\nAplikasi Log")
-print(Log(MakeAccount("user1", "Gratis", 1000, 2, 540, 2, 0, 0, 0, 3, ["Okee"]))) # ['Okee']
+print(Log(MakeAccount("user1", "Gratis", 1000, 2, 540, 2, 0, 0, 0, 3, [MakeChat("Okee", "")]))) # ['Okee']
 print(Log(MakeAccount("user2", "Paid", 100000, 3, 220, 0, 1, 1, 0, 5, [MakeChat("Hai", "HHHHaaaaiiii")]))) # [('Hai', 'HHHHaaaaiiii')]
 print(Log(MakeAccount("user3", "Gratis", 999, 1, 100, 1, 0, 0, 0, 2, []))) # []
 
@@ -331,6 +331,7 @@ print("\nAplikasi MakeHasil")
 print(MakeHasil(True, "Berhasil", [])) # (True, 'Berhasil', [])
 print(MakeHasil(False, "Gagal", [MakeAccount("user1", "Gratis", 1000, 2, 540, 2, 0, 0, 0, 3, [])])) # (False, 'Gagal', [('user1', 'Gratis', 1000, 2, 540, 2, 0, 0, 0, 3, [])])
 print(MakeHasil(True, "Berhasil", [MakeAccount("user2", "Paid", 100000, 3, 220, 0, 1, 1, 0, 5, []), MakeAccount("user3", "Gratis", 999, 1, 100, 1, 0, 0, 0, 2, [])])) # (True, 'Berhasil', [('user2', 'Paid', 100000, 3, 220, 0, 1, 1, 0, 5, []), ('user3', 'Gratis', 999, 1, 100, 1, 0, 0, 0, 2, [])])
+
 # ------------------------------------------------------------------------------------------------------- Selektor Hasil Operasi
 # Status Hasil : HasilOperasi -> Boolean
 # Realisasi
